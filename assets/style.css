@@ -99,6 +99,118 @@ a
     color: var(--accent);
 }
 
+/* 다운로드 / iOS 사전예약 */
+.store
+{
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 999px;
+    background: var(--text);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.notify
+{
+    max-width: 520px;
+    margin: 48px auto 0;
+    padding: 28px 24px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    text-align: left;
+}
+
+.notify h2,
+.notify > p
+{
+    margin: 0 0 12px;
+    text-align: center;
+}
+
+.notify-row
+{
+    display: flex;
+    gap: 8px;
+}
+
+.notify input[type="email"]
+{
+    flex: 1;
+    min-width: 0;
+    padding: 10px 16px;
+    border: 1px solid #ccc;
+    border-radius: 999px;
+    font: inherit;
+}
+
+.notify button
+{
+    padding: 10px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.notify button:disabled
+{
+    opacity: .5;
+    cursor: wait;
+}
+
+.notify-consent
+{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.notify-consent input
+{
+    accent-color: var(--accent);
+}
+
+.notify a
+{
+    color: var(--accent);
+}
+
+.notify-terms
+{
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.notify-terms summary
+{
+    cursor: pointer;
+}
+
+.notify-status
+{
+    min-height: 1.6em;
+    margin: 12px 0 0;
+    font-weight: 700;
+}
+
+.sr-only
+{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
 /* 약관/안내 문서 */
 .doc
 {

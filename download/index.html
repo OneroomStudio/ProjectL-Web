@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google-site-verification" content="Ud0TVq6FxoQUJIldXih3fmodZwzruPx28qauhJHwj6c">
+    <title>마키나 키우기 다운로드 | 원룸스튜디오</title>
+    <meta name="description" content="마키나 키우기를 Google Play에서 만나보세요. iOS 사전예약 접수 중.">
+    <meta property="og:title" content="마키나 키우기 다운로드">
+    <meta property="og:description" content="마키나 키우기를 Google Play에서 만나보세요. iOS 사전예약 접수 중.">
+    <meta property="og:image" content="https://www.orstudios.net/assets/img/oneroom-logo.webp">
+    <link rel="icon" href="/assets/img/oneroom-logo.webp">
+    <script>
+        // Android는 스토어로 바로 보낸다. iOS/PC는 이 페이지(Google Play 버튼 + iOS 사전예약)를 보여준다.
+        if (/Android/i.test(navigator.userAgent) && !/Windows Phone/i.test(navigator.userAgent))
+            location.replace('https://play.google.com/store/apps/details?id=com.orstudio.machinaidle');
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="/">ONE ROOM STUDIO</a>
+        <nav class="site-nav"><a href="/more/">MORE</a></nav>
+    </header>
+    <main class="company">
+        <h1>마키나 키우기</h1>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.orstudio.machinaidle" target="_blank" rel="noopener">Google Play에서 다운로드</a>
+
+        <!-- iOS 사전예약: Google Forms "[프로젝트 마키나] 사전예약"의 formResponse로 전송되어 연결된 스프레드시트에 쌓인다.
+             체크박스 value는 Google Form 옵션 문구와 정확히 같아야 저장된다. -->
+        <form class="notify" id="ios-notify" action="https://docs.google.com/forms/d/e/1FAIpQLSfv54ZTvAfOYo8kwQytRsmWUeG_VRS2t_Kp4L-P0YA4iBBMJg/formResponse" method="POST">
+            <h2>iOS 사전예약</h2>
+            <p>App Store 출시일에 이메일로 가장 먼저 알려드립니다.</p>
+            <div class="notify-row">
+                <label class="sr-only" for="notify-email">이메일 주소</label>
+                <input id="notify-email" type="email" name="entry.1000022" placeholder="이메일 주소" autocomplete="email" required>
+                <button type="submit">사전예약</button>
+            </div>
+            <label class="notify-consent">
+                <input type="checkbox" name="entry.846997345" value="개인정보 처리 방침 이용 동의" required>
+                <span>[필수] <a href="/more/개인정보-처리-방침/" target="_blank">개인정보 처리 방침</a> 이용 동의</span>
+            </label>
+            <label class="notify-consent">
+                <input type="checkbox" name="entry.825085978" value="서비스 이용 약관 동의" required>
+                <span>[필수] <a href="/more/서비스-이용약관/" target="_blank">서비스 이용 약관</a> 동의</span>
+            </label>
+            <details class="notify-terms">
+                <summary>개인정보 수집·이용 내용 보기</summary>
+                <ul>
+                    <li>수집 항목: 이메일</li>
+                    <li>수집 목적: &lt;마키나 키우기&gt; iOS(App Store) 출시 소식 이메일 발송</li>
+                    <li>보유 기간: 출시 안내 발송 후 지체 없이 파기 (동의 철회 시 즉시 파기)</li>
+                    <li>동의를 거부할 수 있으며, 거부 시 사전예약 및 출시 안내를 받을 수 없습니다.</li>
+                    <li>동의 철회 문의: <a href="mailto:management1423@orstudios.net">management1423@orstudios.net</a></li>
+                </ul>
+            </details>
+            <p class="notify-status" role="status" aria-live="polite"></p>
+        </form>
+        <script>
+            // Google Forms는 CORS 응답을 주지 않으므로 no-cors로 보내고, 네트워크 오류가 없으면 신청 완료로 본다.
+            (function ()
+            {
+                const form = document.getElementById('ios-notify');
+                const status = form.querySelector('.notify-status');
+                const button = form.querySelector('button');
+                form.addEventListener('submit', async e =>
+                {
+                    e.preventDefault();
+                    button.disabled = true;
+                    status.textContent = '사전예약 중입니다…';
+                    try
+                    {
+                        await fetch(form.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) });
+                        form.reset();
+                        status.textContent = '사전예약이 완료되었습니다. 출시일에 이메일로 알려드릴게요!';
+                    }
+                    catch (err)
+                    {
+                        status.textContent = '사전예약에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+                    }
+                    button.disabled = false;
+                });
+            })();
+        </script>
+    </main>
+    <footer class="site-footer">
+        <p>© 주식회사 원룸스튜디오</p>
+    </footer>
+</body>
+</html>
