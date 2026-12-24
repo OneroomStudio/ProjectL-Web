@@ -201,6 +201,45 @@ a
     font-weight: 700;
 }
 
+/* 쿠폰 등록 */
+.coupon label
+{
+    display: block;
+    margin: 16px 0 6px;
+    font-weight: 700;
+}
+
+.coupon input
+{
+    width: 100%;
+    padding: 10px 16px;
+    border: 1px solid #ccc;
+    border-radius: 999px;
+    font: inherit;
+}
+
+.coupon button
+{
+    width: 100%;
+    margin-top: 20px;
+}
+
+.coupon .coupon-help
+{
+    margin: 6px 0 0;
+    text-align: left;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.coupon-notes
+{
+    margin: 12px 0 0;
+    padding-left: 1.2em;
+    font-size: 13px;
+    color: var(--muted);
+}
+
 .sr-only
 {
     position: absolute;
