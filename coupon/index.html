@@ -73,6 +73,8 @@
                     document.getElementById('coupon-linked-uid').textContent = linkedUid;
                     document.getElementById('coupon-uid-field').hidden = true;
                     document.getElementById('coupon-linked').hidden = false;
+                    // stage 값은 유지하고 UID 만 뺀다.
+                    form.querySelector('#coupon-linked a').href = location.pathname + location.search;
                 }
                 form.addEventListener('submit', async e =>
                 {
