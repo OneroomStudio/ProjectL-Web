@@ -22,10 +22,16 @@
     <main class="company">
         <h1>마키나 키우기 쿠폰 등록</h1>
         <form class="notify coupon" id="coupon-form">
-            <label for="coupon-uid">UID</label>
-            <input id="coupon-uid" name="uid" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64"
-                aria-describedby="coupon-uid-help" required>
-            <p class="coupon-help" id="coupon-uid-help">게임의 설정 화면에서 복사할 수 있습니다.</p>
+            <div id="coupon-uid-field">
+                <label for="coupon-uid">UID</label>
+                <input id="coupon-uid" name="uid" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64"
+                    aria-describedby="coupon-uid-help" required>
+                <p class="coupon-help" id="coupon-uid-help">게임의 설정 화면에서 복사할 수 있습니다.</p>
+            </div>
+            <div id="coupon-linked" hidden>
+                <p>게임 계정이 연결되었습니다. 쿠폰 코드만 입력해 주세요.</p>
+                <p class="coupon-help">UID <span id="coupon-linked-uid"></span><br><a href="/coupon/">다른 계정에 등록하기</a></p>
+            </div>
             <label for="coupon-code">쿠폰 코드</label>
             <input id="coupon-code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="64" required>
             <button type="submit">쿠폰 등록</button>
@@ -59,6 +65,15 @@
                 const form = document.getElementById('coupon-form');
                 const status = form.querySelector('.notify-status');
                 const button = form.querySelector('button');
+                // 게임 안 링크는 /coupon/#uid=<UID> 로 열린다. UID 입력을 숨기고 쿠폰 코드만 받는다.
+                const linkedUid = (new URLSearchParams(location.hash.slice(1)).get('uid') || '').trim().toLowerCase();
+                if (/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(linkedUid))
+                {
+                    form.uid.value = linkedUid;
+                    document.getElementById('coupon-linked-uid').textContent = linkedUid;
+                    document.getElementById('coupon-uid-field').hidden = true;
+                    document.getElementById('coupon-linked').hidden = false;
+                }
                 form.addEventListener('submit', async e =>
                 {
                     e.preventDefault();
